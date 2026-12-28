@@ -1,0 +1,14 @@
+{
+  "classes": [
+    "Indian Cobra",
+    "Russell's Viper",
+    "Indian Python",
+    "Others"
+  ],
+  "image_size": 160,
+  "unknown_threshold": 0.55,
+  "preprocessing": "pixel_0_255",
+  "onnx_model_url": "model/snake_lens.onnx",
+  "last_val_accuracy": 0.7720000147819519,
+  "best_val_accuracy": 0.7720000147819519
+}

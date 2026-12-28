@@ -1,0 +1,18 @@
+{
+  "name": "Snake Lens",
+  "short_name": "Snake Lens",
+  "description": "Cross-platform snake species classifier for Indian Cobra, Russell's Viper, Indian Python, and Others.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#0b3d2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

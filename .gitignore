@@ -1,0 +1,9 @@
+dataset/
+dataset.zip
+__pycache__/
+*.py[cod]
+server.out.log
+server.err.log
+model/backup-*/
+model/snake_cnn.keras
+best_snake_model.keras

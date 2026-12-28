@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Identify Indian snake species from a photo using on-device AI." />
+    <title>Snake Lens</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=6" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SL</div>
+        <div>
+          <p class="brand-kicker">Wildlife safety tool</p>
+          <h1>Snake Lens</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-chip" id="modelStatus">Loading model…</span>
+        <button class="ghost-btn" id="installBtn" type="button" hidden>Install app</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <h2>Snake species identifier</h2>
+          <p>
+            Upload a snake photo or use your camera, then get a species prediction with confidence scores.
+          </p>
+        </div>
+
+        <div class="scanner-grid">
+          <section class="scanner-panel">
+            <div class="panel-head">
+              <h3>Image scanner</h3>
+              <p id="connectionHint">Preparing classifier…</p>
+            </div>
+
+            <div class="preview-shell" id="dropZone">
+              <video id="cameraFeed" playsinline muted hidden></video>
+              <img id="previewImage" alt="Selected snake photo preview" hidden />
+              <div class="empty-state" id="emptyState">
+                <div class="empty-icon" aria-hidden="true"></div>
+                <strong>Drop an image here</strong>
+                <span>or upload / capture from your camera</span>
+              </div>
+              <div class="scan-overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="action-bar">
+              <label class="btn btn-primary">
+                <input id="imageInput" type="file" accept="image/*" />
+                Upload photo
+              </label>
+              <button class="btn btn-secondary" id="cameraButton" type="button">Open camera</button>
+              <button class="btn btn-secondary" id="captureButton" type="button" disabled>Capture</button>
+              <select class="camera-select" id="cameraSelect" hidden aria-label="Camera device"></select>
+            </div>
+          </section>
+
+          <aside class="results-panel" aria-live="polite">
+            <div class="panel-head">
+              <h3>Prediction</h3>
+              <p id="analysisState">Waiting for an image</p>
+            </div>
+
+            <div class="result-hero" id="resultHero">
+              <span class="result-label">Species</span>
+              <strong id="prediction">—</strong>
+              <p id="riskNote" class="risk-note">Upload a clear side or top view of the snake for best results.</p>
+            </div>
+
+            <div class="confidence-block">
+              <div class="confidence-top">
+                <span>Confidence</span>
+                <strong id="confidenceText">0%</strong>
+              </div>
+              <div class="confidence-track"><span id="confidenceBar"></span></div>
+            </div>
+
+            <div class="score-board" id="classScores"></div>
+
+            <div class="safety-banner">
+              <strong>Safety notice</strong>
+              <p>This tool supports identification only. Never approach a snake based solely on an app result.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <h3>Supported classes</h3>
+          <ul>
+            <li><span class="dot cobra"></span>Indian Cobra</li>
+            <li><span class="dot viper"></span>Russell's Viper</li>
+            <li><span class="dot python"></span>Indian Python</li>
+            <li><span class="dot other"></span>Others / uncertain</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Improve accuracy</h3>
+          <p>Use bright lighting, keep the snake in frame, avoid heavy blur, and retrain with more photos per class when possible.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Snake Lens · snake species classifier</p>
+    </footer>
+
+    <canvas id="captureCanvas" hidden></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+    <script src="app.js?v=6" type="module"></script>
+  </body>
+</html>

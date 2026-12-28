@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Snake Lens">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f7a5a"/>
+      <stop offset="100%" stop-color="#0a5d45"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <path d="M34 78c8-18 22-28 40-28 8 0 14 2 20 6-6 2-10 6-12 12-10-2-18 2-24 10-8 12-8 24 0 36" fill="none" stroke="#dff4eb" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="88" cy="44" r="5" fill="#dff4eb"/>
+  <text x="64" y="112" text-anchor="middle" fill="#dff4eb" font-family="Arial, sans-serif" font-size="18" font-weight="700">SL</text>
+</svg>
